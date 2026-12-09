@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maconzy Shop App - Small Pictures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fb7701">
+<style>
+*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f5f5f5;padding-bottom:85px}
+.top{background:#fb7701;color:white;padding:8px;position:sticky;top:0;z-index:10;text-align:center}
+.top h2{margin:0;font-size:20px}
+.search{background:white;border-radius:20px;padding:7px 12px;margin:8px 0}
+.search input{border:none;outline:none;width:100%;font-size:14px}
+.cats{display:flex;gap:8px;overflow:auto;background:white;padding:10px;white-space:nowrap}
+.cats span{padding:6px 12px;border-radius:20px;background:#eee;cursor:pointer;font-size:13px}
+.cats span.active{background:#fb7701;color:white}
+.banner{background:linear-gradient(90deg,#0a1e6b,#7b1fa2);color:white;text-align:center;padding:12px;margin:10px;border-radius:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:10px}
+.card{background:white;border-radius:10px;overflow:hidden;padding-bottom:8px;text-align:center}
+.card img{width:100%;height:110px;object-fit:contain;background:#fff;padding:8px;cursor:pointer}
+.card p{margin:4px 6px;font-size:12px}
+.price{color:#fb7701;font-weight:bold;font-size:15px}
+.old{color:#999;text-decoration:line-through;font-size:11px}
+.add{background:#fb7701;color:white;border:none;padding:7px;border-radius:15px;margin:5px 8px;width:calc(100% - 16px);font-weight:bold;cursor:pointer;font-size:12px}
+.page{display:none;padding:12px}
+.page.active{display:block}
+.box{background:white;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ddd;text-align:center;z-index:20}
+.bottom div{font-size:11px;cursor:pointer;padding:4px}
+.bottom .active{color:#fb7701;font-weight:bold}
+.btn{background:#25D366;color:white;padding:12px;display:block;text-align:center;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px}
+.orange{background:#fb7701;color:white;padding:12px;display:block;text-align:center;border-radius:20px;font-weight:bold;margin-top:10px;cursor:pointer}
+#dimg{width:100%;height:200px;object-fit:contain;background:white;padding:10px;border-radius:10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr} .card img{height:120px}}
+</style>
+</head>
+<body>
+<div class="top"><b> MACONZY STORE 🛒</b><div class="search">🔍 <input id="searchInput" onkeyup="doSearch()" placeholder="Search HP, i5, 16GB, 512GB..."> <span class="cam" onclick="go('camera')">📷</span></div><input type="file" id="camInput" accept="image/*" style="display:none" onchange="showPhoto(event)"></div>
+
+<!-- HOME -->
+<div id="p-home" class="page active">
+<div class="cats"><b>All</b><span onclick="filtCat('Laptop')">Laptops</span><span onclick="filtCat('Watch')">Accessories</span><span>Men</span><span>Women</span><span>Home</span></div>
+<div class="green"><span>✅ Free shipping</span><span>🛡️ Support</span><span>Interest Free</span></div>
+<div class="why"><span>✅ Why choose Maconzy?</span><span>Safe payments ></span></div>
+<div class="filter">
+<select id="fRam" onchange="applyFilter()"><option value="">All RAM</option><option>8GB</option><option>16GB</option><option>32GB</option></select>
+<select id="fRom" onchange="applyFilter()"><option value="">All ROM / Storage</option><option>256GB</option><option>512GB</option><option>1TB</option></select>
+<select id="fCore" onchange="applyFilter()"><option value="">All Processor Core</option><option>Core i3</option><option>Core i5</option><option>Core i7</option><option>Apple M1</option></select>
+<select id="fGen" onchange="applyFilter()"><option value="">All Generation</option><option>6th Gen</option><option>8th Gen</option><option>10th Gen</option><option>11th Gen</option><option>12th Gen</option></select>
+<button onclick="resetFilter()" style="padding:7px 12px;border-radius:15px;border:1px solid #fb7701;background:#fff;color:#fb7701">Reset</button>
+</div>
+<div class="grid">
+<div class="card" data-name="HP EliteBook 840 G5" data-cat="Laptop" data-ram="8GB" data-rom="256GB" data-core="Core i5" data-gen="8th Gen"><img src="https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=400" onclick="openP('HP EliteBook 840 G5',1500,2200,'https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=800','Core i5','8th Gen','8GB','256GB SSD')"><p>HP EliteBook 840 G5</p><div class="spec"><span>Core i5</span><span>8th Gen</span><span class="ram">8GB RAM</span><span class="rom">256GB SSD</span></div><p><span class="price">AED 1,500</span> <span class="old">2,200</span></p><p>⭐ 4.8 | 1.2K sold</p><button class="add" onclick="addC('HP EliteBook 840 G5 - i5 8th Gen 8GB 256GB',1500)">Add to cart</button></div>
+<div class="card" data-name="Dell Latitude 5490" data-cat="Laptop" data-ram="16GB" data-rom="512GB" data-core="Core i7" data-gen="8th Gen"><img src="https://images.unsplash.com/photo-1593642702749-b7d2a768a4e4?w=400" onclick="openP('Dell Latitude 5490',1200,1800,'https://images.unsplash.com/photo-1593642702749-b7d2a768a4e4?w=800','Core i7','8th Gen','16GB','512GB SSD')"><p>Dell Latitude 5490</p><div class="spec"><span>Core i7</span><span>8th Gen</span><span class="ram">16GB RAM</span><span class="rom">512GB SSD</span></div><p><span class="price">AED 1,200</span> <span class="old">1,800</span></p><p>⭐ 4.9 | 2.3K sold</p><button class="add" onclick="addC('Dell Latitude 5490 - i7 8th Gen 16GB 512GB',1200)">Add to cart</button></div>
+<div class="card" data-name="MacBook Air M1" data-cat="Laptop" data-ram="8GB" data-rom="256GB" data-core="Apple M1" data-gen="11th Gen"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400" onclick="openP('MacBook Air M1',2200,3000,'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800','Apple M1','11th Gen','8GB','256GB SSD')"><p>MacBook Air M1</p><div class="spec"><span>Apple M1</span><span>11th Gen</span><span class="ram">8GB RAM</span><span class="rom">256GB SSD</span></div><p><span class="price">AED 2,200</span> <span class="old">3,000</span></p><p>⭐ 5.0 | 900 sold</p><button class="add" onclick="addC('MacBook Air M1 - 8GB 256GB',2200)">Add to cart</button></div>
+<div class="card" data-name="Lenovo ThinkPad T480" data-cat="Laptop" data-ram="16GB" data-rom="512GB" data-core="Core i5" data-gen="8th Gen"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400" onclick="openP('Lenovo ThinkPad T480',1400,2000,'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800','Core i5','8th Gen','16GB','512GB SSD')"><p>Lenovo ThinkPad T480</p><div class="spec"><span>Core i5</span><span>8th Gen</span><span class="ram">16GB RAM</span><span class="rom">512GB SSD</span></div><p><span class="price">AED 1,400</span> <span class="old">2,000</span></p><p>⭐ 4.7 | 800 sold</p><button class="add" onclick="addC('Lenovo ThinkPad T480 - i5 8th Gen 16GB 512GB',1400)">Add to cart</button></div>
+<div class="card" data-name="HP ProBook 450 G8" data-cat="Laptop" data-ram="16GB" data-rom="512GB" data-core="Core i5" data-gen="11th Gen"><img src="https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=400" onclick="openP('HP ProBook 450 G8',1650,2400,'https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=800','Core i5','11th Gen','16GB','512GB SSD')"><p>HP ProBook 450 G8</p><div class="spec"><span>Core i5</span><span>11th Gen</span><span class="ram">16GB RAM</span><span class="rom">512GB SSD</span></div><p><span class="price">AED 1,650</span> <span class="old">2,400</span></p><p>⭐ 4.9 | 600 sold</p><button class="add" onclick="addC('HP ProBook 450 G8 - i5 11th Gen 16GB 512GB',1650)">Add to cart</button></div>
+<div class="card" data-name="Dell Latitude 5420" data-cat="Laptop" data-ram="32GB" data-rom="1TB" data-core="Core i7" data-gen="11th Gen"><img src="https://images.unsplash.com/photo-1593642702749-b7d2a768a4e4?w=400" onclick="openP('Dell Latitude 5420',2100,2900,'https://images.unsplash.com/photo-1593642702749-b7d2a768a4e4?w=800','Core i7','11th Gen','32GB','1TB SSD')"><p>Dell Latitude 5420</p><div class="spec"><span>Core i7</span><span>11th Gen</span><span class="ram">32GB RAM</span><span class="rom">1TB SSD</span></div><p><span class="price">AED 2,100</span> <span class="old">2,900</span></p><p>⭐ 5.0 | 400 sold</p><button class="add" onclick="addC('Dell Latitude 5420 - i7 11th Gen 32GB 1TB',2100)">Add to cart</button></div>
+<div class="card" data-name="Chromebook" data-cat="Laptop" data-ram="8GB" data-rom="256GB" data-core="Core i3" data-gen="10th Gen"><img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400" onclick="openP('Chromebook',850,1200,'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800','Core i3','10th Gen','8GB','256GB SSD')"><p>Chromebook - School</p><div class="spec"><span>Core i3</span><span>10th Gen</span><span class="ram">8GB RAM</span><span class="rom">256GB SSD</span></div><p><span class="price">AED 850</span> <span class="old">1,200</span></p><p>⭐ 4.6 | 1.5K sold</p><button class="add" onclick="addC('Chromebook - i3 10th Gen 8GB 256GB',850)">Add to cart</button></div>
+<div class="card" data-name="Fashion Watch Set" data-cat="Watch" data-ram="" data-rom="" data-core="" data-gen=""><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" onclick="openP('Fashion Watch Set',85,199,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800','-','-','-','-')"><p>4pcs Fashion Watch Set</p><div class="spec"><span>4pcs Set</span><span>Waterproof</span></div><p><span class="price">AED 85</span> <span class="old">199</span></p><p>⭐ 4.6 | 1.4K sold</p><button class="add" onclick="addC('Fashion Watch Set',85)">Add to cart</button></div>
+</div>div class="box" style="border:1px solid #ddd; text-align:center; padding:15px;">
+
+<!-- CAMERA -->
+<div id="p-camera" class="page"><button onclick="go('home')">⬅ Back</button><h3>📷 Visual Search</h3><p>Scan laptop to find similar items</p><img id="camPreview"><p id="camMsg"></p><div class="orange" onclick="document.getElementById('camInput').click()">📷 Take Photo / Upload Photo</div></div>
+
+<!-- CATEGORIES -->
+<div id="p-categories" class="page"><h3>Shop by Category</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center"><div onclick="filtCat('Laptop')" style="background:#fff;padding:10px;border-radius:12px">💻<br>Laptops</div><div onclick="filtCat('Watch')" style="background:#fff;padding:10px;border-radius:12px">⌚<br>Accessories</div><div onclick="filtCat('Laptop')" style="background:#fff;padding:10px;border-radius:12px">🏠<br>Home</div><div onclick="go('repair')" style="background:#fff;padding:10px;border-radius:12px">🔧<br>Repair</div></div><h3>Shop by Spec</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><span onclick="filterBySpec('16GB','ram')" style="background:#fff;padding:8px 14px;border-radius:20px">16GB RAM</span><span onclick="filterBySpec('512GB','rom')" style="background:#fff;padding:8px 14px;border-radius:20px">512GB SSD</span><span onclick="filterBySpec('Core i7','core')" style="background:#fff;padding:8px 14px;border-radius:20px">Core i7</span><span onclick="filterBySpec('11th Gen','gen')" style="background:#fff;padding:8px 14px;border-radius:20px">11th Gen</span></div></div>
+
+<!-- ACCOUNT (YOU) -->
+<div id="p-you" class="page"><div class="box"><b>👤 Michael Nyarko</b><br>Account (You) — Profile / Login<br>AED 0.00 Credit | 4 Coupons</div><div class="box" onclick="go('orders')">📦 Your Orders ></div><div class="box" onclick="go('messages')">💬 Messages <b style="color:red">99+</b> ></div><div class="box" onclick="alert('Reviews coming')">⭐ Reviews ></div><div class="box">🕒 History | 🎁 Play & Earn | 📍 Addresses | 👥 Following</div><div class="box">✅ Free shipping | Price adjustment within 30 days</div><a class="btn" href="https://wa.me/971528708746">Chat Arslan on WhatsApp</a></div>
+
+<!-- MESSAGES -->
+<div id="p-messages" class="page"><button onclick="go('you')">⬅ Back</button><h3>Messages</h3><div class="box">🎁 <b>Promotions</b><br>You have AED 76.99 Offer <span style="color:red">99+</span></div><div class="box" onclick="go('orders')">📦 <b>Orders & Shipping</b><br>Keep up with your orders.</div><div class="box">🎟️ <b>AED 800 coupon bundle</b></div></div>
+
+<!-- ORDERS -->
+<div id="p-orders" class="page"><button onclick="go('you')">⬅ Back</button><h3>📦 Your Orders</h3><div id="orderList" class="box">No orders yet. Add to Cart then Checkout.</div></div>
+
+<!-- CART -->
+<div id="p-cart" class="page"><h3>Cart (<span id="c2">0</span>)</h3><div style="background:#fff3cd;padding:8px;border-radius:8px">✅ Free shipping special for you</div><div id="cartItems" class="box">Cart empty.</div><h3>Total: AED <span id="tot">0</span></h3><div class="orange" onclick="checkout()">Checkout ✅</div><button onclick="clearCart()" style="width:100%;padding:10px;margin-top:8px">Clear Cart</button></div>
+
+<!-- FREE DELIVERY -->
+<div id="p-delivery" class="page"><h3>🚚 Free Delivery / Free Shipping</h3><div class="box">✅ <b>Free shipping special for you</b><br>Free for orders above AED 200</div><div class="box">🚚 <b>Delivery guarantee</b><br>Dubai, Sharjah, Ajman - 3 Days | AED 20 Credit for delay</div><div class="box">💰 <b>Buy Now Pay Later</b><br>Split up to 4 payments. No interest.</div><div class="box">↩️ <b>Free returns</b><br>First return FREE. Up to 90 days.</div><div class="orange" onclick="go('home')">Shop Now</div></div>
+
+<div id="p-repair" class="page"><h3>🔧 Repair</h3><div class="box">Screen AED 150<br>Battery AED 120<br>Keyboard AED 100<br>Windows AED 80</div><a class="btn" href="https://wa.me/971528708746">Book Repair</a></div>
+
+<!-- DETAIL -->
+<div id="p-detail" class="page"><button onclick="go('home')">⬅ Back</button><img id="dimg" src=""><h2 id="dname"></h2><p><span class="price" id="dprice"></span> <span class="old" id="dold"></span></p><h3>📋 Full Specifications</h3><table><tr><td>Processor Core</td><td><b id="sCore"></b></td></tr><tr><td>Generation</td><td><b id="sGen"></b></td></tr><tr><td>RAM</td><td><b id="sRam"></b></td></tr><tr><td>ROM / Storage</td><td><b id="sRom"></b></td></tr><tr><td>Screen</td><td>14 inch Full HD</td></tr><tr><td>Condition</td><td>100% Original</td></tr><tr><td>Delivery</td><td>✅ Free Shipping - 3 Days</td></tr></table><p>Qty: <button onclick="changeQty(-1)">-</button> <span id="qty">1</span> <button onclick="changeQty(1)">+</button></p><div class="orange" onclick="addFromDetail()">Add to Cart 🛒</div><a class="btn" href="https://wa.me/971528708746">Buy on WhatsApp</a></div>
+
+<!-- BOTTOM NAV - REAL BUTTONS -->
+<nav class="bottom">
+<button id="b-home" class="active" onclick="go('home')">🏠<br>Home</button>
+<button id="b-categories" onclick="go('categories')">🔍<br>Categories</button>
+<button id="b-you" onclick="go('you')">👤<br>Account (You)</button>
+<button id="b-cart" onclick="go('cart')">🛒 (<span id="c1">0</span>)<br>Cart</button>
+<button id="b-delivery" onclick="go('delivery')">🚚<br>Free Delivery</button>
+</nav>
+<script>
+let cart=[]; let cur={name:'',price:0}; let qty=1;
+function go(n){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active')); let pg=document.getElementById('p-'+n); if(pg) pg.classList.add('active'); let b=document.getElementById('b-'+n); if(b) b.classList.add('active'); window.scrollTo(0,0); }
+function showPhoto(e){ let f=e.target.files[0]; if(!f) return; let img=document.getElementById('camPreview'); img.src=URL.createObjectURL(f); img.style.display='block'; document.getElementById('camMsg').innerText='📷 Photo uploaded! Found similar laptops 👇'; setTimeout(()=>{ alert('Photo uploaded ✅'); go('home'); },700); }
+function filtCat(cat){ document.querySelectorAll('.card').forEach(c=>{ c.style.display=c.dataset.cat.includes(cat)?'block':'none'; }); go('home'); }
+function applyFilter(){ let ram=document.getElementById('fRam').value; let rom=document.getElementById('fRom').value; let core=document.getElementById('fCore').value; let gen=document.getElementById('fGen').value; document.querySelectorAll('.card').forEach(c=>{ let ok=true; if(ram && c.dataset.ram!==ram) ok=false; if(rom && c.dataset.rom!==rom) ok=false; if(core && c.dataset.core!==core) ok=false; if(gen && c.dataset.gen!==gen) ok=false; c.style.display=ok?'block':'none'; }); }
+function filterBySpec(val,type){ if(type==='ram') document.getElementById('fRam').value=val; if(type==='rom') document.getElementById('fRom').value=val; if(type==='core') document.getElementById('fCore').value=val; if(type==='gen') document.getElementById('fGen').value=val; applyFilter(); go('home'); }
+function resetFilter(){ ['fRam','fRom','fCore','fGen'].forEach(id=>document.getElementById(id).value=''); document.getElementById('searchInput').value=''; document.querySelectorAll('.card').forEach(c=>c.style.display='block'); }
+function doSearch(){ let v=document.getElementById('searchInput').value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{ let all=(c.dataset.name+' '+c.dataset.ram+' '+c.dataset.rom+' '+c.dataset.core+' '+c.dataset.gen).toLowerCase(); c.style.display=all.includes(v)?'block':'none'; }); }
+function openP(name,price,old,img,core,gen,ram,rom){ cur={name:name+' - '+core+' '+gen+' '+ram+' '+rom,price:price}; qty=1; document.getElementById('qty').innerText=qty; document.getElementById('dname').innerText=name; document.getElementById('dprice').innerText='AED '+price; document.getElementById('dold').innerText='AED '+old; document.getElementById('dimg').src=img; document.getElementById('sCore').innerText=core; document.getElementById('sGen').innerText=gen; document.getElementById('sRam').innerText=ram; document.getElementById('sRom').innerText=rom; go('detail'); }
+function changeQty(n){ qty+=n; if(qty<1) qty=1; document.getElementById('qty').innerText=qty; }
+function addC(name,price){ for(let i=0;i<qty;i++) cart.push({name:name,price:price}); upd(); alert(name+' Added ✅'); qty=1; }
+function addFromDetail(){ addC(cur.name,cur.price); }
+function upd(){ document.getElementById('c1').innerText=cart.length; document.getElementById('c2').innerText=cart.length; let total=0; let html=''; if(cart.length===0) html='Cart empty.'; else cart.forEach((it,i)=>{ total+=it.price; html+='<p>✅ '+(i+1)+'. '+it.name+' - AED '+it.price+'</p>'; }); document.getElementById('cartItems').innerHTML=html; document.getElementById('tot').innerText=total; }
+function clearCart(){ cart=[]; upd(); }
+function checkout(){ if(cart.length===0){ alert('Cart empty!'); return; } document.getElementById('orderList').innerHTML=cart.map((i,idx)=>'<p>'+(idx+1)+'. '+i.name+' - AED '+i.price+' - ✅ Ordered</p>').join(''); let m='Hello Arslan, I want to buy: '; cart.forEach(i=>m+=i.name+' AED '+i.price+', '); window.open('https://wa.me/971XXXXXXXXX?text='+encodeURIComponent(m)); alert('Order saved! Check Your Orders 📦'); }
+</script>
+</body>
+</html><!-- ADD CARD FORM - LIKE TEMU -->
+<div id="addCardBox" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;padding:20px">
+<div style="background:#fff;border-radius:15px;padding:16px;max-width:400px;margin:30px auto">
+<h3>💳 Add a new card</h3>
+<p style="font-size:12px;color:#666">VISA • Mastercard • AMEX — Maconzy protects your card information</p>
+<label>Card Number</label>
+<input id="cardNum" placeholder="4242 4242 4242 4242" maxlength="19" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0">
+<label>Name on Card</label>
+<input id="cardName" placeholder="MICHAEL NYARKO" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0">
+<div style="display:flex;gap:8px">
+<div style="flex:1"><label>Expiry</label><input id="cardExp" placeholder="MM/YY" maxlength="5" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0"></div>
+<div style="flex:1"><label>CVV</label><input id="cardCvv" placeholder="123" maxlength="4" type="password" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0"></div>
+</div>
+<

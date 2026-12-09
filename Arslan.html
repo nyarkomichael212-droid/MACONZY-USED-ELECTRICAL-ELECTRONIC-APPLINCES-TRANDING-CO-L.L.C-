@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Arslan Shop App - Small Pictures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fb7701">
+<style>
+*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f5f5f5;padding-bottom:85px}
+.top{background:#fb7701;color:white;padding:8px;position:sticky;top:0;z-index:10;text-align:center}
+.top h2{margin:0;font-size:20px}
+.search{background:white;border-radius:20px;padding:7px 12px;margin:8px 0}
+.search input{border:none;outline:none;width:100%;font-size:14px}
+.cats{display:flex;gap:8px;overflow:auto;background:white;padding:10px;white-space:nowrap}
+.cats span{padding:6px 12px;border-radius:20px;background:#eee;cursor:pointer;font-size:13px}
+.cats span.active{background:#fb7701;color:white}
+.banner{background:linear-gradient(90deg,#0a1e6b,#7b1fa2);color:white;text-align:center;padding:12px;margin:10px;border-radius:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:10px}
+.card{background:white;border-radius:10px;overflow:hidden;padding-bottom:8px;text-align:center}
+.card img{width:100%;height:110px;object-fit:contain;background:#fff;padding:8px;cursor:pointer}
+.card p{margin:4px 6px;font-size:12px}
+.price{color:#fb7701;font-weight:bold;font-size:15px}
+.old{color:#999;text-decoration:line-through;font-size:11px}
+.add{background:#fb7701;color:white;border:none;padding:7px;border-radius:15px;margin:5px 8px;width:calc(100% - 16px);font-weight:bold;cursor:pointer;font-size:12px}
+.page{display:none;padding:12px}
+.page.active{display:block}
+.box{background:white;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ddd;text-align:center;z-index:20}
+.bottom div{font-size:11px;cursor:pointer;padding:4px}
+.bottom .active{color:#fb7701;font-weight:bold}
+.btn{background:#25D366;color:white;padding:12px;display:block;text-align:center;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px}
+.orange{background:#fb7701;color:white;padding:12px;display:block;text-align:center;border-radius:20px;font-weight:bold;margin-top:10px;cursor:pointer}
+#dimg{width:100%;height:200px;object-fit:contain;background:white;padding:10px;border-radius:10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr} .card img{height:120px}}
+</style>
+</head>
+<body>
+
+<div class="top"><h2>ARSLAN SHOP 🛒</h2><div class="search">🔍 <input id="searchInput" onkeyup="doSearch()" placeholder="Search HP, Dell, MacBook..."></div></div>
+
+<div id="page-home" class="page active">
+<div class="cats">
+<span class="active" onclick="filterCat('All',this)">All</span>
+<span onclick="filterCat('Laptop',this)">Laptops</span>
+<span onclick="filterCat('Windows',this)">Windows</span>
+<span onclick="filterCat('Chromebook',this)">Chromebook</span>
+<span onclick="filterCat('MacBook',this)">MacBook</span>
+<span onclick="filterCat('Watch',this)">Watches</span>
+</div>
+<div class="banner"><b>✅ 100% ORIGINAL • 100% QUALITY</b><br>Free Shipping • Arslan Used Electrical & ELECTRONIC APPLIANCES TRADING CO L.L.C- Dubai</div>
+<div class="grid">
+<div class="card" data-name="HP EliteBook Laptop" data-cat="Laptop Windows"><img src="hp.jpg" onclick="openProduct('HP EliteBook',500,600,'hp.jpg')"><p>HP EliteBook - Original</p><p><span class="price">AED 500</span> <span class="old">600</span></p><p>⭐ 4.8 | 🔥 1.2K sold</p><button class="add" onclick="addCart('HP EliteBook',500)">+ Add to Cart</button></div>
+<div class="card" data-name="Dell Latitude Laptop" data-cat="Laptop Windows"><img src="dell.jpg" onclick="openProduct('Dell Latitude',1200,1800,'dell.jpg')"><p>Dell Latitude - Quality</p><p><span class="price">AED 1,200</span> <span class="old">1,800</span></p><p>⭐ 4.9 | 🔥 2.3K sold</p><button class="add" onclick="addCart('Dell Latitude',1200)">+ Add to Cart</button></div>
+<div class="card" data-name="MacBook Air M1" data-cat="MacBook Laptop"><img src="macbook.jpg" onclick="openProduct('MacBook Air M1',750,900,'macbook.jpg')"><p>MacBook Air M1</p><p><span class="price">AED 750</span> <span class="old">800</span></p><p>⭐ 5.0 | 🔥 900 sold</p><button class="add" onclick="addCart('MacBook Air M1',750)">+ Add to Cart</button></div>
+<div class="card" data-name="Chromebook" data-cat="Chromebook Laptop"><img src="chromebook.jpg" onclick="openProduct('Chromebook',250,300,'chromebook.jpg')"><p>Chromebook - School</p><p><span class="price">AED 850</span> <span class="old">1,200</span></p><p>⭐ 4.6 | 🔥 1.5K sold</p><button class="add" onclick="addCart('Chromebook',850)">+ Add to Cart</button></div>
+<div class="card" data-name="Fashion Watch Set" data-cat="Watch"><img src="watch.jpg" onclick="openProduct('Fashion Watch Set',85,199,'watch.jpg')"><p>4pcs Fashion Watch Set</p><p><span class="price">AED 85</span> <span class="old">199</span></p><p>⭐ 4.6 | 🔥 1.4K sold</p><button class="add" onclick="addCart('Fashion Watch Set',85)">+ Add to Cart</button></div>
+<div class="card" data-name="Lenovo ThinkPad" data-cat="Laptop Windows"><img src="lenovo.jpg" onclick="openProduct('Lenovo ThinkPad',650,750,'lenovo.jpg')"><p>Lenovo ThinkPad</p><p><span class="price">AED 650</span> <span class="old">750</span></p><p>⭐ 4.7 | 🔥 800 sold</p><button class="add" onclick="addCart('Lenovo ThinkPad',650)">+ Add to Cart</button></div>
+</div>
+</div>
+
+<div id="page-categories" class="page">
+<h2>🔍  Categories - Click Any One</h2>
+<div class="box" onclick="goHomeFilter('Laptop')">💻 <b>All Laptops</b><br>HP, Dell, Lenovo, MacBook</div>
+<div class="box" onclick="goHomeFilter('Windows')">🪟 <b>Windows Laptops</b></div>
+<div class="box" onclick="goHomeFilter('Chromebook')">📗 <b>Chromebook</b></div>
+<div class="box" onclick="goHomeFilter('MacBook')">🍎 <b>MacBook</b></div>
+<div class="box" onclick="goHomeFilter('Watch')">⌚ <b>Watches</b></div>
+<div class="box" onclick="showPage('repair')">🔧 <b>Repair Service</b></div>
+</div>
+
+<div id="page-you" class="page">
+<h2>👤 You</h2>
+<div class="box"><b>Welcome!</b><br><br>Name:<br><input id="myName" placeholder="Type your name" style="width:100%;padding:10px"><br><br><button class="orange" onclick="saveMe()">Save ✅</button><p id="savedMsg"></p></div>
+<div class="box">📦 My Orders<br>❤️ Favorites<br>📍 Dubai, UAE</div>
+<a class="btn" href="https://wa.me/971528708746">Chat on WhatsApp</a>
+</div>
+
+<div id="page-cart" class="page">
+<h2>🛒 Cart (<span id="cartCount2">0</span>)</h2>
+<div id="cartItems" class="box">Cart empty. Go Home and click Add to Cart.</div>
+<h3>Total: AED <span id="cartTotal">0</span></h3>
+<div class="orange" onclick="checkout()">Checkout on WhatsApp ✅</div>
+<button onclick="clearCart()" style="margin-top:10px;width:100%;padding:12px">Clear Cart</button>
+</div>
+
+<div id="page-delivery" class="page">
+<h2>🚚 Free Delivery</h2>
+<div class="box">✅ <b>FREE Delivery in Dubai</b><br>3 Business Days<br>Free for orders above AED 500</div>
+<div class="box">📦 Fast Delivery • 🔄 30 Days Return • 💰 Cash on Delivery</div>
+<div class="box">📍 Deira, Bur Dubai, Marina, Sharjah, Ajman</div>
+<div class="orange" onclick="showPage('home')">Shop Now</div>
+</div>
+
+<div id="page-repair" class="page">
+<h2>🔧 Repair</h2>
+<div class="box">Screen - AED 150<br>Battery - AED 120<br>Keyboard - AED 100<br>Windows - AED 80</div>
+<a class="btn" href="https://wa.me/971528708746">Book Repair</a>
+<button class="orange" onclick="showPage('home')">⬅ Back Home</button>
+</div>
+
+<div id="page-detail" class="page">
+<button onclick="showPage('home')">⬅ Back</button>
+<img id="dimg" src="">
+<h2 id="dname"></h2>
+<p><span class="price" id="dprice"></span> <span class="old" id="dold"></span></p>
+<p>✅ Free Shipping • 3 Days<br>✅ 100% ORIGINAL • 100% QUALITY</p>
+<p>Color: <button onclick="alert('Black Selected')">Black</button> <button onclick="alert('Silver Selected')">Silver</button></p>
+<p>Qty: <button onclick="changeQty(-1)">-</button> <span id="qty">1</span> <button onclick="changeQty(1)">+</button></p>
+<div class="orange" onclick="addCartFromDetail()">Add to Cart 🛒</div>
+<a class="btn" href="https://wa.me/971528708746">Buy on WhatsApp</a>
+</div>
+
+<div class="bottom">
+<div id="btn-home" class="active" onclick="showPage('home')">🏠<br>Home</div>
+<div id="btn-categories" onclick="showPage('categories')">🔍 <br>Categories</div>
+<div id="btn-you" onclick="showPage('you')">👤<br>You</div>
+<div id="btn-cart" onclick="showPage('cart')">🛒 (<span id="cartCount">0</span>)<br>Cart</div>
+<div id="btn-delivery" onclick="showPage('delivery')">🚚<br>Free Delivery</div>
+</div>
+
+<script>
+let cart=[]; let current={name:'',price:0}; let qty=1;
+function showPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.bottom div').forEach(b=>b.classList.remove('active'));
+document.getElementById('page-'+n).classList.add('active');
+let b=document.getElementById('btn-'+n); if(b) b.classList.add('active');
+window.scrollTo(0,0);
+}
+function filterCat(cat,el){
+document.querySelectorAll('.cats span').forEach(s=>s.classList.remove('active')); if(el) el.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{ c.style.display=(cat==='All'||c.dataset.cat.includes(cat))?'block':'none'; });
+}
+function goHomeFilter(cat){ showPage('home'); filterCat(cat,null); }
+function doSearch(){
+let v=document.getElementById('searchInput').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{ c.style.display=c.dataset.name.toLowerCase().includes(v)?'block':'none'; });
+}
+function openProduct(name,price,old,img){
+current={name:name,price:price}; qty=1; document.getElementById('qty').innerText=qty;
+document.getElementById('dname').innerText=name;
+document.getElementById('dprice').innerText='AED '+price;
+document.getElementById('dold').innerText='AED '+old;
+document.getElementById('dimg').src=img;
+showPage('detail');
+}
+function changeQty(n){ qty+=n; if(qty<1) qty=1; document.getElementById('qty').innerText=qty; }
+function addCart(name,price){
+for(let i=0;i<qty;i++) cart.push({name:name,price:price});
+updateCart(); alert(name+' Added ✅'); qty=1;
+}
+function addCartFromDetail(){ addCart(current.name,current.price); }
+function updateCart(){
+document.getElementById('cartCount').innerText=cart.length;
+document.getElementById('cartCount2').innerText=cart.length;
+let total=0; let html='';
+if(cart.length===0) html='Cart empty. Go Home and click Add to Cart.';
+else cart.forEach((item,i)=>{ total+=item.price; html+='<p>'+(i+1)+'. '+item.name+' - AED '+item.price+'</p>'; });
+document.getElementById('cartItems').innerHTML=html;
+document.getElementById('cartTotal').innerText=total;
+}
+function clearCart(){ cart=[]; updateCart(); }
+function checkout(){
+if(cart.length===0){ alert('Cart empty! Add product first'); return; }
+let msg='Hello Arslan, I want to buy: '; cart.forEach(i=>msg+=i.name+' AED '+i.price+', ');
+window.open('https://wa.me/971528708746?text='+encodeURIComponent(msg));
+}
+function saveMe(){ let n=document.getElementById('myName').value; document.getElementById('savedMsg').innerText='Welcome '+n+'! Saved ✅'; }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
