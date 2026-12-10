@@ -139,7 +139,7 @@ function closeCash(){ document.getElementById('cashBox').style.display='none'; }
 function doPay(){ let m=document.querySelector('input[name="pay"]:checked').value; let t=cart.reduce((a,i)=>a+i.price,0); if(m==='Card' && savedCards.length===0){ alert('Add Card first!'); openCard(); return; } alert(m+' ✅\nPaid AED '+t+'\nOrder Placed! Thank you Boss!'); cart=[]; upd(); closeAll(); }
 function openCard(){ closeAll(); document.getElementById('cardBox').style.display='block'; }
 function saveCard(){ let n=document.getElementById('cardNum').value.replace(/ /g,''); if(n.length<16){ document.getElementById('cardErr').innerText='Card must be 16 digits'; return; } savedCards.push({last4:n.slice(-4)}); document.getElementById('cardInfo').innerText='✅ Card •••• '+n.slice(-4)+' Ready'; alert('Card •••• '+n.slice(-4)+' Added ✅'); closeAll(); }
-function checkoutWA(){ let t=cart.map(i=>i.name+' - AED '+i.price).join('\n'); window.open('https://wa.me/971504203736?text='+encodeURIComponent('Hello Arslan, I want:\n'+t)); }
+function checkoutWA(){ let t=cart.map(i=>i.name+' - AED '+i.price).join('\n'); window.open('https://wa.me/971528708746?text='+encodeURIComponent('Hello Maconzy, I want:\n'+t)); }
 render(products); upd();
 </script>
 </body>
