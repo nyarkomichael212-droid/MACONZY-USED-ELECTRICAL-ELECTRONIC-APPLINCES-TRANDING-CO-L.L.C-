@@ -145,5 +145,55 @@ function saveCard(){ let n=document.getElementById('cardNum').value.replace(/ /g
 function checkoutWA(){ let t=cart.map(i=>i.name+' - AED '+i.price).join('\n'); window.open('https://wa.me/971528708746?text='+encodeURIComponent('Hello Maconzy, I want:\n'+t)); }
 render(products); upd();
 </script>
+<script>
+// FINAL FIX - Find card by AED price
+function makeCardsClickable(){
+  // Find all divs wey be product card - e must get img + AED + Add to Cart
+  let allDivs = document.querySelectorAll('div');
+  let cards = [];
+  allDivs.forEach(d => {
+    if(d.querySelector('img') && d.innerText.includes('AED') && d.innerText.includes('Add to Cart')){
+      // Only take smallest card, no take big container
+      if(!cards.includes(d)){
+        // Check if this div already get child wey be card
+        let isParent = cards.some(c => d.contains(c));
+        if(!isParent) cards.push(d);
+      }
+    }
+  });
+
+  console.log('Found cards:', cards.length);
+
+  cards.forEach(card => {
+    card.style.cursor = 'pointer';
+    card.onclick = function(e){
+      if(e.target.tagName==='BUTTON' || e.target.closest('button')) return;
+      let txt = card.innerText || '';
+      let found = null;
+      for(let p of products){
+        if(txt.includes(p.name.substring(0,10))){
+          found = p; break;
+        }
+      }
+      if(found){
+        currentP = found;
+        document.getElementById('popup').style.display='block';
+        document.getElementById('p-img').src = found.img;
+        document.getElementById('p-name').innerText = found.name;
+        document.getElementById('p-spec').innerText = found.spec;
+        document.getElementById('p-price').innerText = 'AED '+found.price+'  (was AED '+found.old+')';
+        window.scrollTo(0,0);
+      } else {
+        alert('Product not found: ' + txt.substring(0,50));
+      }
+    };
+  });
+}
+
+// Run am after page load + after every filter/sort
+setTimeout(makeCardsClickable, 500);
+// If you get function like render() or showProducts(), add this line inside am:
+// makeCardsClickable();
+</script>
 </body>
 </html>
