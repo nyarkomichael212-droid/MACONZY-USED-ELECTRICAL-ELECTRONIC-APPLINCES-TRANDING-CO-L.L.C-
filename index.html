@@ -93,6 +93,8 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 
 <script>
 let products=[
+{name:'Digital Air Fryer 5.5L',spec:'5.5L | 1500W | Touch Control',price:120,old:199,cat:'acc',img:'airfryer.jpg',rate:'4.7',sold:'8k+'},  
+{name:'Gamepad Controller',spec:'Wireless | Bluetooth | Android/PC',price:70,old:100,cat:'gaming',img:'gamepad.jpg',rate:'4.7',sold:'8k+'},  
 {name:'Men\'s Skleton Quart Watch',spec:'Leather | Quartz | Water Resistant',price:80,old:149,cat:'acc',img:'watch.jpg',rate:'4.6',sold:'10k+'}, 
 {name:'Game Projector 1080p',spec:'HD | 2000 Lumens | HDMI',price:250,old:399,cat:'gaming',img:'projector.jpg',rate:'4.7',sold:'5k+'},  
 {name:'kettle',spec:'1.5L | 2200W | Stainless Steel',price:80,old:149,cat:'acc',img:'kettle.jpg',rate:'4.6',sold:'10k+'},  
@@ -118,8 +120,7 @@ let products=[
 {name:'Dell Wireless Keyboard',spec:'Original',price:100,old:179,cat:'acc',img:'dellwirelesskeyboard.jpg',rate:'4.7',sold:'18k+'},
 {name:'Dell Latitude 5490',spec:'Core i7 | 8GB | 256GB SSD',price:850,old:1000,cat:'laptop',img:'dell5490.jpg',rate:'4.1',sold:'8k+'},
 {name:'Flash Drive 64GB',spec:'USB 3.0',price:50,old:99,cat:'acc',img:'flashdrive.jpg',rate:'4.5',sold:'25k+'},
-{name:'Logitech Wireless Mouse',spec:'M185',price:70,old:129,cat:'acc',img:'logitechwirelessmouse.jpg',rate:'4.6',sold:'22k+'},
-];
+{name:'Logitech Wireless Mouse',spec:'M185',price:70,old:129,cat:'acc',img:'logitechwirelessmouse.jpg',rate:'4.6',sold:'22k+'},];
 let cart=[], savedCards=[];
 function render(list){
 let h=''; list.forEach(p=>{
