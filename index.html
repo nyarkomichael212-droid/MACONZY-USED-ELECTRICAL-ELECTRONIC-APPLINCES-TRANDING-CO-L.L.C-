@@ -2,12 +2,15 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Maconzy Laptops Dubai - </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Maconzy Laptops Dubai</title>
 <style>
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:Arial;background:#f4f4f6;padding-bottom:80px}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+img{user-select:none;-webkit-user-drag:none}
 .top{background:#fb7701;color:#fff;padding:12px;text-align:center;position:sticky;top:0;z-index:99}
-.top input{width:92%;padding:11px;border:0;border-radius:20px;margin-top:8px}
+.top input{width:92%;padding:11px;border:0;border-radius:20px;margin-top:8px;font-size:16px}
 .banner{background:linear-gradient(90deg,#fb7701,#ff3b30);color:#fff;padding:14px;text-align:center}
 .banner b{font-size:20px}
 .cats{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff}
@@ -20,13 +23,12 @@ body{margin:0;font-family:Arial;background:#f4f4f6;padding-bottom:80px}
 .card .in{padding:9px;text-align:left}
 .old{color:#999;font-size:11px;text-decoration:line-through}
 .new{color:#e60000;font-size:17px;font-weight:bold}
-.badge{background:#fb7701;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:bold}
 .btn{width:100%;background:#fb7701;color:#fff;border:0;padding:10px;border-radius:20px;font-weight:bold;margin-top:6px;cursor:pointer}
 .btn2{width:100%;background:#e60000;color:#fff;border:0;padding:10px;border-radius:20px;font-weight:bold;margin-top:5px;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-size:12px;text-align:center}
 .modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:999;padding:15px;overflow:auto}
 .modal>div{background:#fff;border-radius:15px;padding:16px;max-width:420px;margin:20px auto}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;box-sizing:border-box}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0;box-sizing:border-box;font-size:16px}
 </style>
 </head>
 <body>
@@ -57,7 +59,18 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 <div style="padding:14px"><h3 style="margin:0">📍 Our Location - Dubai</h3><p>Naseem Al Madina, Dip2, Dubai UAE<br>📞 +971 52 870 8746 • 💬 WhatsApp Available</p></div>
 </div>
 
-<!-- CART / CASH OUT -->
+<div id="popup" class="modal"><div>
+<span onclick="closeAll()" style="float:right;font-size:22px;cursor:pointer">✖</span>
+<img id="p-img" src="" style="width:100%;height:260px;object-fit:cover;border-radius:12px">
+<h3 id="p-name" style="margin:10px 0 5px"></h3>
+<p id="p-spec" style="color:#666;font-size:13px;margin:0"></p>
+<p id="p-price" style="color:#e60000;font-size:18px;font-weight:bold"></p>
+<p style="font-size:12px;color:green">🚚 FREE Delivery • ✅ In Stock • 🛡️ Warranty</p>
+<button class="btn" id="p-add" onclick="">🛒 Add to Cart</button>
+<button class="btn2" id="p-buy" onclick="">Buy Now</button>
+<button onclick="closeAll()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Close</button>
+</div></div>
+
 <div id="cartBox" class="modal"><div>
 <h3>🛒 Cart (<span id="c2">0</span>)</h3><div id="cartItems">Cart empty.</div>
 <p>Total: <b style="color:#e60000">AED <span id="tot">0</span></b> | FREE shipping ✅</p>
@@ -67,7 +80,6 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 <button onclick="closeAll()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Close</button>
 </div></div>
 
-<!-- CASH OUT -->
 <div id="cashBox" class="modal"><div>
 <h3>💰 Cash Out</h3><p>Total: <b>AED <span id="cashTotal">0</span></b></p>
 <label style="display:block;padding:10px;border:1px solid #eee;border-radius:12px"><input type="radio" name="pay" value="Card" checked> 💳 <b>Payment Card</b><br><span style="font-size:12px" id="cardInfo">No card - Add below</span><br><button onclick="openCard();closeCash()" style="margin-top:5px;background:#fb7701;color:#fff;border:0;padding:7px 12px;border-radius:12px">+ Add Card</button></label>
@@ -78,7 +90,6 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 <button onclick="closeCash()" style="width:100%;padding:10px;border-radius:15px;border:0;margin-top:6px;background:#eee">Cancel</button>
 </div></div>
 
-<!-- ADD CARD -->
 <div id="cardBox" class="modal"><div>
 <h3>💳 Add a new card</h3>
 <input id="cardNum" placeholder="Card Number 4242 4242 4242 4242" maxlength="19">
@@ -92,17 +103,30 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 <div class="bottom"><div onclick="window.scrollTo(0,0)">🏠<br>Home</div><div onclick="showCart()">🛒<br>Cart (<span id="c3">0</span>)</div><div onclick="openCashOut()">💰<br>Cash Out</div><div onclick="window.open('https://wa.me/971528708746')">💬<br>WhatsApp</div><div onclick="alert('Arslan - Dip2 Dubai\n+971528708746')">👤<br>You</div></div>
 
 <script>
+// === STOP ALL ZOOM - iPhone Fix ===
+let lastTouch = 0;
+document.addEventListener('touchstart', function(e){
+  let now = Date.now();
+  if(now - lastTouch <= 300){ e.preventDefault(); }
+  lastTouch = now;
+}, {passive:false});
+document.addEventListener('touchmove', function(e){
+  if(e.touches.length > 1){ e.preventDefault(); }
+}, {passive:false});
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+
 let products=[
-{name:'Digital Air Fryer 5.5L',spec:'5.5L | 1500W | Touch Control',price:120,old:199,cat:'acc',img:'airfryer.jpg',rate:'4.7',sold:'8k+'},  
-{name:'Gamepad Controller',spec:'Wireless | Bluetooth | Android/PC',price:70,old:100,cat:'gaming',img:'gamepad.jpg',rate:'4.7',sold:'8k+'},  
-{name:'Men\'s Skleton Quart Watch',spec:'Leather | Quartz | Water Resistant',price:80,old:149,cat:'acc',img:'watch.jpg',rate:'4.6',sold:'10k+'}, 
-{name:'Game Projector 1080p',spec:'HD | 2000 Lumens | HDMI',price:250,old:399,cat:'gaming',img:'projector.jpg',rate:'4.7',sold:'5k+'},  
-{name:'kettle',spec:'1.5L | 2200W | Stainless Steel',price:80,old:149,cat:'acc',img:'kettle.jpg',rate:'4.6',sold:'10k+'},  
-{name:'Dell Chromebook 3100 2 in 1',spec:'N4000 | 4GB | 32GB',price:150,old:299,cat:'chrome',img:'dellchromebook2in1.jpg',rate:'4.5',sold:'12k+'},  
-{name:'Olsenmark 3 in 1 Blender',spec:'500W | 1.5L | 3 Speeds',price:120,old:199,cat:'acc',img:'blender.jpg',rate:'4.7',sold:'8k+'},  
-{name:'Apple MacBook Air 2020',spec:'Core i3 | 8GB | 256GB SSD',price:1100,old:1599,cat:'laptop',img:'macbookair.jpg',rate:'4.9',sold:'15k+'},  
+{name:'Digital Air Fryer 5.5L',spec:'5.5L | 1500W | Touch Control',price:120,old:199,cat:'acc',img:'airfryer.jpg',rate:'4.7',sold:'8k+'},
+{name:'Gamepad Controller',spec:'Wireless | Bluetooth | Android/PC',price:70,old:100,cat:'gaming',img:'gamepad.jpg',rate:'4.7',sold:'8k+'},
+{name:"Men's Skeleton Quartz Watch",spec:'Luxury | Skeleton Dial | Red Strap | Water Resistant',price:80,old:149,cat:'acc',img:'watch.jpg',rate:'4.6',sold:'10k+'},
+{name:'Game Projector 1080p',spec:'HD | 2000 Lumens | HDMI',price:250,old:399,cat:'gaming',img:'projector.jpg',rate:'4.7',sold:'5k+'},
+{name:'kettle',spec:'1.5L | 2200W | Stainless Steel',price:80,old:149,cat:'acc',img:'kettle.jpg',rate:'4.6',sold:'10k+'},
+{name:'Dell Chromebook 3100 2 in 1',spec:'N4000 | 4GB | 32GB',price:150,old:299,cat:'chrome',img:'dellchromebook2in1.jpg',rate:'4.5',sold:'12k+'},
+{name:'Olsenmark 3 in 1 Blender',spec:'500W | 1.5L | 3 Speeds',price:120,old:199,cat:'acc',img:'blender.jpg',rate:'4.7',sold:'8k+'},
+{name:'Apple MacBook Air 2020',spec:'Core i3 | 8GB | 256GB SSD',price:1100,old:1599,cat:'laptop',img:'macbookair.jpg',rate:'4.9',sold:'15k+'},
 {name:'Apple MacBook Pro 2020',spec:'Core i5 | 8GB | 256GB SSD',price:1300,old:1999,cat:'laptop',img:'macbookpro.jpg',rate:'4.8',sold:'10k+'},
-{name:'Lenovo ThinkPad X1 Carbon',spec:'Core i7 | 16GB | 512GB SSD',price:950,old:1100,cat:'laptop',img:'lenovo.jpg',rate:'4.9',sold:'5k+'},  
+{name:'Lenovo ThinkPad X1 Carbon',spec:'Core i7 | 16GB | 512GB SSD',price:950,old:1100,cat:'laptop',img:'lenovo.jpg',rate:'4.9',sold:'5k+'},
 {name:'MSI Gaming Laptop Dragon',spec:'Core i7 7th | 16GB | 1TB',price:1800,old:2999,cat:'gaming',img:'msi.jpg',rate:'4.8',sold:'10k+'},
 {name:'Dell Latitude 7400',spec:'Core i5 | 8GB | 256GB SSD',price:1200,old:1999,cat:'laptop',img:'dell.jpg',rate:'4.7',sold:'8k+'},
 {name:'HP EliteBook 830 G6',spec:'Core i7 | 16GB | 512GB SSD',price:1350,old:2199,cat:'laptop',img:'hp.jpg',rate:'4.9',sold:'12k+'},
@@ -122,13 +146,23 @@ let products=[
 {name:'Dell Latitude 5490',spec:'Core i7 | 8GB | 256GB SSD',price:850,old:1000,cat:'laptop',img:'dell5490.jpg',rate:'4.1',sold:'8k+'},
 {name:'Flash Drive 64GB',spec:'USB 3.0',price:50,old:99,cat:'acc',img:'flashdrive.jpg',rate:'4.5',sold:'25k+'},
 {name:'Logitech Wireless Mouse',spec:'M185',price:70,old:129,cat:'acc',img:'logitechwirelessmouse.jpg',rate:'4.6',sold:'22k+'},];
-let cart=[], savedCards=[];
+let cart=[], savedCards=[], currentP=null;
 function render(list){
-let h=''; list.forEach(p=>{
+let h=''; list.forEach((p,idx)=>{
 let disc=Math.round((1-p.price/p.old)*100);
-h+='<div class="card"><div style="position:relative"><img src="'+p.img+'"><span style="position:absolute;top:6px;left:6px;background:#fb7701;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">-'+disc+'%</span><span style="position:absolute;top:6px;right:6px;background:#ff3b30;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">🔥 HOT</span></div><div class="in"><b style="font-size:13px">'+p.name+'</b><br><span style="font-size:11px;color:#666">'+p.spec+'</span><br><span style="font-size:12px">⭐ <b>'+p.rate+'</b> | <span style="color:#fb7701">'+p.sold+' sold</span></span><br><span class="new">AED '+p.price+'</span> <span class="old">AED '+p.old+'</span><br><span style="font-size:11px;color:#666">🟢 tabby 4 x AED '+(p.price/4).toFixed(0)+' | 🩷 tamara 4 x AED '+(p.price/4).toFixed(0)+'</span><br><span style="font-size:11px;color:green">🚚 FREE shipping • ✅ In stock</span><br><button class="btn" onclick="addCart(\''+p.name+'\','+p.price+')">🛒 Add to Cart</button><button class="btn2" onclick="buyNow(\''+p.name+'\','+p.price+')">Buy Now</button></div></div>';
+h+='<div class="card" onclick="openProduct('+products.indexOf(p)+')"><div style="position:relative"><img src="'+p.img+'"><span style="position:absolute;top:6px;left:6px;background:#fb7701;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">-'+disc+'%</span><span style="position:absolute;top:6px;right:6px;background:#ff3b30;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px">🔥 HOT</span></div><div class="in"><b style="font-size:13px">'+p.name+'</b><br><span style="font-size:11px;color:#666">'+p.spec+'</span><br><span style="font-size:12px">⭐ <b>'+p.rate+'</b> | <span style="color:#fb7701">'+p.sold+' sold</span></span><br><span class="new">AED '+p.price+'</span> <span class="old">AED '+p.old+'</span><br><span style="font-size:11px;color:#666">🟢 tabby 4 x AED '+(p.price/4).toFixed(0)+' | 🩷 tamara 4 x AED '+(p.price/4).toFixed(0)+'</span><br><span style="font-size:11px;color:green">🚚 FREE shipping • ✅ In stock</span><br><button class="btn" onclick="event.stopPropagation();addCart(\''+p.name+'\','+p.price+')">🛒 Add to Cart</button><button class="btn2" onclick="event.stopPropagation();buyNow(\''+p.name+'\','+p.price+')">Buy Now</button></div></div>';
 });
 document.getElementById('grid').innerHTML=h;
+}
+function openProduct(i){
+  currentP = products[i];
+  document.getElementById('p-img').src = currentP.img;
+  document.getElementById('p-name').innerText = currentP.name;
+  document.getElementById('p-spec').innerText = currentP.spec + ' | ⭐ ' + currentP.rate + ' | ' + currentP.sold + ' sold';
+  document.getElementById('p-price').innerText = 'AED '+currentP.price+'  (was AED '+currentP.old+')';
+  document.getElementById('p-add').setAttribute('onclick', "closeAll();addCart('"+currentP.name+"',"+currentP.price+")");
+  document.getElementById('p-buy').setAttribute('onclick', "closeAll();buyNow('"+currentP.name+"',"+currentP.price+")");
+  document.getElementById('popup').style.display='block';
 }
 function filterP(c){ if(c==='all') render(products); else render(products.filter(p=>p.cat===c)); }
 function searchP(q){ render(products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()))); }
@@ -147,56 +181,6 @@ function openCard(){ closeAll(); document.getElementById('cardBox').style.displa
 function saveCard(){ let n=document.getElementById('cardNum').value.replace(/ /g,''); if(n.length<16){ document.getElementById('cardErr').innerText='Card must be 16 digits'; return; } savedCards.push({last4:n.slice(-4)}); document.getElementById('cardInfo').innerText='✅ Card •••• '+n.slice(-4)+' Ready'; alert('Card •••• '+n.slice(-4)+' Added ✅'); closeAll(); }
 function checkoutWA(){ let t=cart.map(i=>i.name+' - AED '+i.price).join('\n'); window.open('https://wa.me/971528708746?text='+encodeURIComponent('Hello Maconzy, I want:\n'+t)); }
 render(products); upd();
-</script>
-<script>
-// FINAL FIX - Find card by AED price
-function makeCardsClickable(){
-  // Find all divs wey be product card - e must get img + AED + Add to Cart
-  let allDivs = document.querySelectorAll('div');
-  let cards = [];
-  allDivs.forEach(d => {
-    if(d.querySelector('img') && d.innerText.includes('AED') && d.innerText.includes('Add to Cart')){
-      // Only take smallest card, no take big container
-      if(!cards.includes(d)){
-        // Check if this div already get child wey be card
-        let isParent = cards.some(c => d.contains(c));
-        if(!isParent) cards.push(d);
-      }
-    }
-  });
-
-  console.log('Found cards:', cards.length);
-
-  cards.forEach(card => {
-    card.style.cursor = 'pointer';
-    card.onclick = function(e){
-      if(e.target.tagName==='BUTTON' || e.target.closest('button')) return;
-      let txt = card.innerText || '';
-      let found = null;
-      for(let p of products){
-        if(txt.includes(p.name.substring(0,10))){
-          found = p; break;
-        }
-      }
-      if(found){
-        currentP = found;
-        document.getElementById('popup').style.display='block';
-        document.getElementById('p-img').src = found.img;
-        document.getElementById('p-name').innerText = found.name;
-        document.getElementById('p-spec').innerText = found.spec;
-        document.getElementById('p-price').innerText = 'AED '+found.price+'  (was AED '+found.old+')';
-        window.scrollTo(0,0);
-      } else {
-        alert('Product not found: ' + txt.substring(0,50));
-      }
-    };
-  });
-}
-
-// Run am after page load + after every filter/sort
-setTimeout(makeCardsClickable, 500);
-// If you get function like render() or showProducts(), add this line inside am:
-// makeCardsClickable();
 </script>
 </body>
 </html>
