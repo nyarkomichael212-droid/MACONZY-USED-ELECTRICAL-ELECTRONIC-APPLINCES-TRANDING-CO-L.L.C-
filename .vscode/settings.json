@@ -1,3 +1,10 @@
 {
-    "C_Cpp.default.compilerPath": "c:\\Users\\Real Maconzy\\Desktop\\New folder\\maconzy-repair\\Untitled-1.cpp"
+    "C_Cpp.default.compilerPath": "c:\\Users\\Real Maconzy\\Desktop\\New folder\\maconzy-repair\\Untitled-1.cpp",
+    "python-envs.pythonProjects": [
+        {
+            "path": "maconzy-used-electrical-electronic-applinces-tranding-co-l.l.c-/maconzy-used-electrical-electronic-applinces-tranding-co-l.l.c-",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }
